@@ -1,4 +1,4 @@
-In this section, we will cover the basic usage of `pygame-render`.
+This section covers the basic usage of `pygame-render`.
 
 If you prefer to look at working examples, check out the [`examples/`](https://github.com/MarkelZ/pygame_render/tree/main/examples) directory.
 
