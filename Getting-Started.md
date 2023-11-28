@@ -57,7 +57,7 @@ engine.clear(255, 0, 255)
 Now, draw the sprite at position (100, 100) in screen-pixel coordinates:
 
 ```py
-engine.render(tex, engine.screen, position=(100, 100))
+engine.render(sprite, engine.screen, position=(100, 100))
 ```
 
 and lastly, we need to call `flip` to show it on the screen:
