@@ -71,6 +71,25 @@ The resulting code should be very similar to [`examples/example1.py`](https://gi
 
 ## Applying transformations to the sprite
 
+The function `RenderEngine.render` takes these parameters:
+
+- `tex (Texture)`: The texture to render.
+- `layer (Layer)`: The layer to render onto.
+- `position (tuple[float, float])`: The position (x, y) where the texture will be rendered. Default is (0, 0).
+- `scale (tuple[float, float] | float)`: The scaling factor for the texture. Can be a tuple (x, y) or a scalar. Default is (1.0, 1.0).
+- `angle (float)`: The rotation angle in degrees. Default is 0.0.
+- `section (pygame.Rect | None)`: The section of the texture to render. If None, the entire texture is rendered. Default is None.
+- `shader (Shader)`: The shader program to use for rendering. If None, a default shader is used. Default is None.
+
+We can use position, scale, and angle to transform the sprite. 
+For example, we can draw the sprite at position (200, 200), scaled up by a factor of 2, and with an angle of 45 degrees:
+
+```py
+engine.render(sprite, engine.screen, position=(200, 200), scale=2, angle=45)
+```
+
+You can run the script again to see the difference.
+
 ## Spritesheet animations
 
 ## Layers
