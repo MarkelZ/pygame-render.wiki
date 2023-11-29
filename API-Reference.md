@@ -11,6 +11,15 @@ This class initializes a rendering environment, including setting up Pygame for 
 configuring OpenGL with ModernGL, and loading shaders for drawing. It provides a simple interface
 for creating and managing rendering layers, as well as drawing operations using shaders.
 
+## Attributes
+
+### `screen (Layer)`
+
+The screen layer.
+
+### `ctx (moderngl.Context)`
+The ModernGL rendering context.
+
 ## Methods
 ### `__init__(screen_width, screen_height)`
 
@@ -123,20 +132,15 @@ Note:
 - If `section` is larger than the texture, the texture is repeated to fill the section.
 - If `shader` is None, a default shader (_prog_draw) is used.
 
-## Attributes
-
-`screen (Layer)`
-
-The screen layer.
-
-`ctx (moderngl.Context)`
-The ModernGL rendering context.
-
 # Shader (class)
 A class for managing shader programs and related objects.
 
 Note: A Shader object cannot be instantiated directly. 
 Use `RenderEngine.make_shader` or `RenderEngine.load_shader_from_path` to create one.
+
+## Attributes
+### `program (moderngl.Program)`
+The ModernGL shader program.
 
 ## Methods
 ### `__init__(program)`
@@ -169,16 +173,22 @@ Raises:
 
 Release the ModernGL objects associated with the shader.
 
-## Attributes
-### `program (moderngl.Program)`
-The ModernGL shader program.
-
 # Layer (class)
 
 A rendering layer consisting of a texture and a framebuffer.
 
 Note: A Layer object cannot be instantiated directly. 
 Use RenderEngine.make_layer to create one.
+
+## Attributes
+### `texture (moderngl.Texture)`
+The texture associated with the layer.
+
+### `framebuffer (moderngl.Framebuffer)`
+The framebuffer associated with the layer.
+
+### `size (tuple[int, int])`
+The size (width, height) of the layer.
 
 ## Methods
 ### `__init__(tex, fbo)`
@@ -201,13 +211,3 @@ Args:
 ### `release()`
 
 Release the ModernGL object associated with the layer.
-
-## Attributes
-### `texture (moderngl.Texture)`
-The texture associated with the layer.
-
-### `framebuffer (moderngl.Framebuffer)`
-The framebuffer associated with the layer.
-
-### `size (tuple[int, int])`
-The size (width, height) of the layer.
