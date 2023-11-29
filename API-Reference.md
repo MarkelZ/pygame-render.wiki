@@ -172,3 +172,42 @@ Release the ModernGL objects associated with the shader.
 ## Attributes
 ### `program (moderngl.Program)`
 The ModernGL shader program.
+
+# Layer (class)
+
+A rendering layer consisting of a texture and a framebuffer.
+
+Note: A Layer object cannot be instantiated directly. 
+Use RenderEngine.make_layer to create one.
+
+## Methods
+### `__init__(tex, fbo)`
+
+Initialize a Layer with a given texture and framebuffer.
+
+Note: A Layer object cannot be instantiated directly. 
+Use RenderEngine.make_layer to create one.
+
+### `clear(R, G, B, A)`
+
+Clear the layer with a color.
+
+Args:
+- `R (int or tuple[int])`: Red component value or tuple containing RGB or RGBA values (0-255).
+- `G (int)`: Green component value (0-255).
+-` B (int)`: Blue component value (0-255).
+- `A (int)`: Alpha component value (0-255).
+
+### `release()`
+
+Release the ModernGL object associated with the layer.
+
+## Attributes
+### `texture (moderngl.Texture)`
+The texture associated with the layer.
+
+### `framebuffer (moderngl.Framebuffer)`
+The framebuffer associated with the layer.
+
+### `size (tuple[int, int])`
+The size (width, height) of the layer.
