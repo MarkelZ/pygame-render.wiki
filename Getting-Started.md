@@ -103,10 +103,10 @@ Look at [`examples/example5.py`](https://github.com/MarkelZ/pygame-render/blob/m
 
 Look at [`examples/example2.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example2.py).
 
-# UBOs
+# Uniform blocks (send an array of uniforms)
 
 Look at [`examples/example4.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example4.py).
 
-# sampler2D uniforms
+# Send textures as uniforms
 
 Look at [`examples/example6.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example6.py).
