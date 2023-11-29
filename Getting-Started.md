@@ -97,16 +97,16 @@ in which case the engine will repeat the texture, which is useful for filling a 
 
 # Layers
 
-Look at [`examples/example5.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example5.py)
+Look at [`examples/example5.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example5.py).
 
 # Shaders
 
-Look at [`examples/example2.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example2.py)
+Look at [`examples/example2.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example2.py).
 
 # UBOs
 
-Look at [`examples/example4.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example4.py)
+Look at [`examples/example4.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example4.py).
 
 # sampler2D uniforms
 
-Look at [`examples/example6.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example6.py)
+Look at [`examples/example6.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example6.py).
