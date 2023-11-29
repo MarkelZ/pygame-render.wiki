@@ -107,6 +107,6 @@ Look at [`examples/example2.py`](https://github.com/MarkelZ/pygame-render/blob/m
 
 Look at [`examples/example4.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example4.py).
 
-# Send textures as uniforms
+# `sampler2D` uniforms (send textures as uniforms)
 
 Look at [`examples/example6.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example6.py).
