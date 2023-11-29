@@ -2,7 +2,7 @@ This section covers the basic usage of `pygame-render`.
 
 If you prefer to look at working examples, check out the [`examples/`](https://github.com/MarkelZ/pygame_render/tree/main/examples) directory.
 
-## Drawing a sprite
+# Drawing a sprite
 
 We will start by importing `pygame`, as well as the `RenderEngine` class from `pygame_render`:
 ```py
@@ -46,7 +46,7 @@ while running:
             running = False
 ```
 
-We will now add some code where we have `# Game logic here!`.
+We will be adding some code where we have `# Game logic here!`.
 
 Let's first clear the screen with magenta color (255, 0, 255):
 
@@ -69,7 +69,7 @@ pygame.display.flip()
 Done! If you run the script, you should see the sprite on the screen at position (100, 100).
 The resulting code should be very similar to [`examples/example1.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example1.py).
 
-## Applying transformations to the sprite
+# Applying transformations to the sprite
 
 The function `RenderEngine.render` takes these parameters:
 
@@ -90,12 +90,23 @@ engine.render(sprite, engine.screen, position=(200, 200), scale=2, angle=45)
 
 You can run the script again to see the difference.
 
-## Spritesheet animations
+The `section` parameter can be used to specify a subsection of the sprite that you want to render.
+For example, if you set `section = pygame.Rect(0, 0, 10, 10)`, then you will only render a 10x10 subsection of the sprite.
+This is particularly useful for rendering individual frames of an animation using a sprite sheet, like in [`examples/example3.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example3.py). You can also pass a rectangle that is larger than the original texture,
+in which case the engine will repeat the texture, which is useful for filling a background with a tiling texture for example.
 
-## Layers
+# Layers
 
-## Shaders
+Look at [`examples/example5.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example5.py)
 
-## UBOs
+# Shaders
 
-## sampler2D uniforms
+Look at [`examples/example2.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example2.py)
+
+# UBOs
+
+Look at [`examples/example4.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example4.py)
+
+# sampler2D uniforms
+
+Look at [`examples/example6.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example6.py)
