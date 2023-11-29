@@ -1,3 +1,8 @@
+Quick access:
+- [RenderEngine](https://github.com/MarkelZ/pygame-render/wiki/API-Reference#renderengine-class)
+- [Shader](https://github.com/MarkelZ/pygame-render/wiki/API-Reference#shader-class)
+- [Layer](https://github.com/MarkelZ/pygame-render/wiki/API-Reference#layer-class)
+
 # RenderEngine (class)
 
 A rendering engine for 2D graphics using Pygame and ModernGL.
