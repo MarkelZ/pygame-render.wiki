@@ -126,3 +126,44 @@ The screen layer.
 
 `ctx (moderngl.Context)`
 The ModernGL rendering context.
+
+# Shader (class)
+A class for managing shader programs and related objects.
+
+Note: A Shader object cannot be instantiated directly. 
+Use `RenderEngine.make_shader` or `RenderEngine.load_shader_from_path` to create one.
+
+## Methods
+### `__init__(program)`
+Initialize the Shader with a ModernGL shader program.
+
+Note: A Shader object cannot be instantiated directly. 
+Use `RenderEngine.make_shader` or `RenderEngine.load_shader_from_path` to create one.
+
+### `__getitem__(key)`
+Get the value associated with a uniform variable, UBO, or sampler2D.
+
+Parameters:
+- key: The name of the uniform variable, UBO, or sampler2D.
+
+Returns:
+- Union[Buffer, Texture, any]: The uniform associated with the specified key.
+
+### `__setitem__(key, value)`
+
+Set the value of a uniform variable, UBO, or sampler2D.
+
+Parameters:
+- key (str): The name of the uniform variable, UBO, or sampler2D.
+- value: The value to be assigned.
+
+Raises:
+- AssertionError: If the key represents a UBO and the value is not of type 'bytes'.
+
+### `release()`
+
+Release the ModernGL objects associated with the shader.
+
+## Attributes
+### `program (moderngl.Program)`
+The ModernGL shader program.
