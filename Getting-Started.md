@@ -78,6 +78,7 @@ The function `RenderEngine.render` takes these parameters:
 - `position (tuple[float, float])`: The position (x, y) where the texture will be rendered. Default is (0, 0).
 - `scale (tuple[float, float] | float)`: The scaling factor for the texture. Can be a tuple (x, y) or a scalar. Default is (1.0, 1.0).
 - `angle (float)`: The rotation angle in degrees. Default is 0.0.
+- `flip (tuple[bool, bool] | bool)`: Whether to flip the texture. Can be a tuple (flip x axis, flip y axis) or a boolean (flip x axis). Default is (False, False).
 - `section (pygame.Rect | None)`: The section of the texture to render. If None, the entire texture is rendered. Default is None.
 - `shader (Shader)`: The shader program to use for rendering. If None, a default shader is used. Default is None.
 
@@ -89,6 +90,8 @@ engine.render(sprite, engine.screen, position=(200, 200), scale=2, angle=45)
 ```
 
 You can run the script again to see the difference.
+
+The `flip` parameter can be used to specify whether we want to flip the texture. We can set `flip=(True, False)` to flip it horizontally, `flip=(False, True)` to flip it vertically, and `flip=(True, True)` to flip both axes.
 
 The `section` parameter can be used to specify a subsection of the sprite that you want to render.
 For example, if you set `section = pygame.Rect(0, 0, 10, 10)`, then you will only render a 10x10 subsection of the sprite.
