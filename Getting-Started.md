@@ -100,9 +100,54 @@ in which case the engine will repeat the texture, which is useful for filling a 
 
 # Layers
 
-Look at [`examples/example5.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example5.py).
+In the previous examples we passed `engine.screen` as the `layer` argument of `render`, which tells the engine to draw the texture directly onto the screen. Instead of that, it is also possible to render textures to other targets, called layers. 
+
+It's very easy to create a layer. For example, let's create a layer of size 320x180:
+
+```py
+layer = engine.make_layer(size=(320, 180))
+```
+
+We can now render textures to this layer with `render` by passing the layer in the `layer` argument.
+
+If we do that, the sprites that we rendered will not appear on the screen since we instead rendered them on `layer`. We can obtain the texture of this layer with `layer.texture`. Since `layer.texture` is a texture, we can render it to other layers or directly to the screen. Let's do the latter:
+
+```py
+engine.render(layer.texture, engine.screen)
+```
+
+Layers are incredibly useful for a variety of applications:
+- Organizing the rendering of different game objects (foreground, background, GUI, special effects, etc.).
+- Pixel art games can be rendered to a layer with the native resolution, and then upscaled to fit the screen. Look at the note below for details.
+- Apply transformations to the layers, such as a shake-effect.
+- Apply shaders to particular layers. For example blur the game-scene when paused but do not blur the pause menu buttons.
+
+**Note for pixel art:** If your game uses pixel art and you are upscaling a layer to achieve the effect, it will look blurry unless you add this line:
+```py
+layer.texture.filter = (NEAREST, NEAREST)
+```
+
+Take a look at [`examples/example5.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example5.py) to see how to use layers for pixel art.
 
 # Shaders
+
+This engine allows using custom shaders. Let's create a file named `vertex.glsl` with the following:
+
+```glsl
+#version 330 core
+
+layout(location=0)in vec3 vertexPos;
+layout(location=1)in vec2 vertexTexCoord;
+
+out vec3 fragmentColor;
+out vec2 fragmentTexCoord;
+
+void main()
+{
+    gl_Position=vec4(vertexPos,1.);
+    fragmentTexCoord=vertexTexCoord;
+}
+```
 
 Look at [`examples/example2.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example2.py).
 
