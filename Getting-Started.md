@@ -131,7 +131,12 @@ Take a look at [`examples/example5.py`](https://github.com/MarkelZ/pygame-render
 
 # Shaders
 
-This engine allows using custom shaders. Let's create a file named `vertex.glsl` with the following:
+This engine allows using custom shaders. Briefly explained, a shader program tells the GPU how to color the pixels of the screen by
+using two programs: a vertex shader and a fragment shader. The vertex shader tells the GPU how to process each vertex of the
+object that we are drawing. In our case, since we are drawing rectangular sprites, the vertices correspond to the corners of the rectangle. 
+The fragment shader on the other hand processes every pixel individually.
+
+Let's create a file named `vertex.glsl` with the following code:
 
 ```glsl
 #version 330 core
@@ -148,6 +153,50 @@ void main()
     fragmentTexCoord=vertexTexCoord;
 }
 ```
+
+Also, we will create `fragment.glsl` with this content:
+
+```glsl
+#version 330 core
+
+in vec2 fragmentTexCoord;
+uniform sampler2D imageTexture;
+
+out vec4 color;
+
+void main()
+{
+    color=texture(imageTexture,fragmentTexCoord);
+}
+```
+
+We just created a "do nothing" shader. The vertex program receives the coordinate of the vertex and returns that same coordinate. The fragment shader takes the coordinate of the pixel (obtained by interpolating the vertex coordinates), and it returns the color corresponding to that pixel using `texture(imageTexture,fragmentTexCoord)`. Therefore, this shader will draw the sprite as is, with no special effects.
+
+Now we can tell the engine to create a shader using the vertex program and the fragment program that we just created:
+
+```py
+shader = engine.load_shader_from_path('vertex.glsl', 'fragment.glsl')
+```
+
+and we can draw a texture using the shader:
+
+```py
+engine.render(texture, engine.screen, shader=shader)
+```
+
+To see that we are using our shader, we can modify `fragment.glsl` as follows:
+
+```glsl
+void main()
+{
+    color=texture(imageTexture,fragmentTexCoord);
+    color.R *= 1.5f;
+}
+```
+
+This will increase the redness of the texture by 50%. If we now run the script again we will see that the sprite looks more red.
+
+# Uniforms (sending data to the shader)
 
 Look at [`examples/example2.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example2.py).
 
