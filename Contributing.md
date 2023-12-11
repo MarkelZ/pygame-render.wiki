@@ -14,11 +14,11 @@ All forms of contributions are welcome:
 To submit your code, follow these steps:
 
 1. Fork the repository to your GitHub account.
-2. Create a new branch for your changes, with a descriptive name.
+2. Create a new branch for your changes.
 3. Make your changes. Try to keep the style consistent with the rest of the code.
 4. Commit the changes.
 5. Push your changes to your fork.
-6. Create a pull request (PR) from your branch in your fork to the main branch of our repository.
+6. Create a pull request from your branch in your fork to the main branch of our repository.
 
 
 Thank you for your support!
