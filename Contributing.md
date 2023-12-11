@@ -1,4 +1,4 @@
-Thank you for considering contributing to our project! Every contribution helps make our package better for everyone.
+Thank you for considering contributing to our project! 
 
 ## Ways to Contribute
 
