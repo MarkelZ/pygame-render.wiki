@@ -11,7 +11,7 @@ All forms of contributions are welcome:
 
 ## Submitting code contributions
 
-To submit your contribution, follow these steps:
+To submit your code, follow these steps:
 
 1. Fork the repository to your GitHub account.
 2. Create a new branch for your changes, with a descriptive name.
