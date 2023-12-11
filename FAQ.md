@@ -8,13 +8,21 @@ For example, if you want to render some text onto the screen to show the FPS of 
 2. Turn the `Surface` object into a OpenGL `Texture` object using this engine's `surface_to_texture` function.
 3. Render the texture with the engine's `render_texture` method.
 
-Since you are creating a new texture in every single frame of the game, you will have a memory leak unless you free the data of the temporary textures. To do so, you need to call `release` on the texture after you render it:
+Since you are creating a new texture in every frame of the game, you will have a memory leak unless you free the data of the temporary textures. To do so, you need to call `release` on the texture after you render it:
 
 ```py
 texture.release()
 ```
 
 You can also call `release()` on other objects, such as `Shader` and `Layer`.
+
+# Can I repeat a tileable texture?
+
+Yes! When drawing a texture with `render`, you can set the `section` argument to a `pygame.Rect` rectangle that is larger than the texture itself. For example, if you assign `section` the dimensions of the screen, the engine will repeat the texture to cover the whole screen:
+
+```py
+engine.render(texture, engine.screen, section=pygame.Rect(0, 0, screen_width, screen_height))
+```
 
 # Why does my game run so slowly?
 
@@ -30,7 +38,7 @@ To solve these issues, load all the resources during initialization.
 
 If the problem persists, you can open an issue in the [issue tracker](https://github.com/MarkelZ/pygame-render/issues).
 
-# Why does my texture looks blurry when I upscale it?
+# Why does my texture look blurry when I upscale it?
 
 When upscaling, if you want the texture to look pixelated instead of blurry, you need to import `NEAREST`
 
@@ -50,7 +58,7 @@ This also works with the texture of a layer:
 layer.texture.filter = (NEAREST, NEAREST)
 ```
 
-# Why does my texture looks pixelated when I scale it?
+# Why does my texture look pixelated when I scale it?
 
 If you don't want the texture to look pixelated, you need to import `LINEAR`
 
@@ -68,12 +76,4 @@ This also works with the texture of a layer:
 
 ```py
 layer.texture.filter = (LINEAR, LINEAR)
-```
-
-# Can I repeat a tileable texture?
-
-Yes! When drawing a texture with `render`, you can set the `section` argument to a `pygame.Rect` rectangle that is larger than the texture itself. For example, if you assign `section` the dimensions of the screen, the engine will repeat the texture to cover the whole screen:
-
-```py
-engine.render(texture, engine.screen, section=pygame.Rect(0, 0, screen_width, screen_height))
 ```
