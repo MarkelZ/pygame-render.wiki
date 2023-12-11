@@ -198,7 +198,68 @@ This will increase the redness of the texture by 50%. If we now run the script a
 
 # Uniforms (sending data to the shader)
 
-Look at [`examples/example2.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example2.py).
+In the previous section we saw how to make a simple shader. To achieve more sphisticated effects we often need to send variables to 
+the shader, and this is done with "uniforms".
+
+We will be creating a "glow" shader, which adds a blinking yellowish glow to the sprite.
+This effect can be used to highlight a game object, for example to indicate that it has been selected.
+The brightness at which the sprite will glow depends on time, since it needs to be blinking, but we cannot access the game-time
+directly through the GPU. Therefore, we need to use uniforms!
+
+In our python script, we will create a variable to keep track of time:
+
+```py
+total_time = 0
+```
+
+In each frame, we will increase it by the number of milliseconds elapsed:
+
+```py
+total_time += clock.get_time()
+```
+
+Now, we can implement the glow effect shader in `fragment.glsl` as follows:
+
+```glsl
+#version 330 core
+
+in vec2 fragmentTexCoord;
+uniform sampler2D imageTexture;
+
+uniform float time;
+
+out vec4 color;
+
+const float SCALE_GLOW=.2f;
+const float SCALE_TIME=.005f;
+
+void main()
+{
+    color=texture(imageTexture,fragmentTexCoord);
+    float intensity=(sin(time*SCALE_TIME)+1)*SCALE_GLOW;
+    color+=intensity*vec4(1,1,0,0);
+}
+```
+
+Notice the uniform for time that we defined with `uniform float time;`. The keyword `uniform` indicates that `time` is a uniform, so
+we will be sending the value from our python script. Instead of `float`, you can have other types such as `int`, `vec2`, `vec4`, etc. 
+It is also possible to send more complex data, such as arrays and textures, but we cover those in the next section as it is more complicated.
+
+In `main()`, we simply sample the color corresponding to the pixel, calculate the intensity of the glow effect at that particular moment 
+in time, and add yellow color with that intensity to our original color.
+
+We are not done yet though! We still haven't sent the value of `time` from our python script to the shader. 
+To do so, we just need this line in the python code:
+
+```py
+shader_glow['time'] = total_time
+```
+
+This line of code should be executed in every frame, because the value of `total_time` changes every frame.
+
+We are finally ready to run the code. If everything went smoothly, you should see that the sprite now blinks with a yellowish glow.
+
+If you are having issues implementing this effect, take a look at [`examples/example2.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example2.py).
 
 # Uniform blocks (send an array of uniforms)
 
