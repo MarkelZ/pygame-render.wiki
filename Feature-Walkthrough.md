@@ -1,4 +1,4 @@
-This section covers the basic usage of `pygame-render`.
+This section covers most features of `pygame-render`.
 
 If you prefer to look at working examples, check out the [`examples/`](https://github.com/MarkelZ/pygame_render/tree/main/examples) directory.
 
@@ -268,3 +268,17 @@ Look at [`examples/example4.py`](https://github.com/MarkelZ/pygame-render/blob/m
 # `sampler2D` uniforms (send textures as uniforms)
 
 Look at [`examples/example6.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example6.py).
+
+# Accessing OpenGL objects
+
+For some advanced applications, it may be necessary to access the OpenGL objects that
+the engine abstracts away.
+
+- `RenderEngine.ctx` is a moderngl [Context](https://moderngl.readthedocs.io/en/latest/reference/context.html).
+- `Layer.texture` is a moderngl [Texture](https://moderngl.readthedocs.io/en/latest/reference/texture.html).
+- `Layer.framebuffer` is a moderngl [Framebuffer](https://moderngl.readthedocs.io/en/latest/reference/framebuffer.html).
+- `Shader.program` is a moderngl [Program](https://moderngl.readthedocs.io/en/latest/reference/program.html).
+- `Shader._ubo_dict is a dictionary of moderngl [Buffer](https://moderngl.readthedocs.io/en/latest/reference/buffer.html).
+- `Shader._sampler2D_locations` is a dictionary of pairs of moderngl [Texture](https://moderngl.readthedocs.io/en/latest/reference/context.html) objects and their bound locations (int).
+
+
