@@ -278,7 +278,7 @@ the engine abstracts away.
 - `Layer.texture` is a moderngl [Texture](https://moderngl.readthedocs.io/en/latest/reference/texture.html).
 - `Layer.framebuffer` is a moderngl [Framebuffer](https://moderngl.readthedocs.io/en/latest/reference/framebuffer.html).
 - `Shader.program` is a moderngl [Program](https://moderngl.readthedocs.io/en/latest/reference/program.html).
-- `Shader._ubo_dict is a dictionary of moderngl [Buffer](https://moderngl.readthedocs.io/en/latest/reference/buffer.html).
+- `Shader._ubo_dict` is a dictionary of moderngl [Buffer](https://moderngl.readthedocs.io/en/latest/reference/buffer.html).
 - `Shader._sampler2D_locations` is a dictionary of pairs of moderngl [Texture](https://moderngl.readthedocs.io/en/latest/reference/context.html) objects and their bound locations (int).
 
 
