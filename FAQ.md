@@ -77,3 +77,7 @@ This also works with the texture of a layer:
 ```py
 layer.texture.filter = (LINEAR, LINEAR)
 ```
+
+# How can I access the OpenGL objects of the engine?
+
+Take a look at [Accessing OpenGL Objects](https://github.com/MarkelZ/pygame-render/wiki/Feature-Walkthrough#accessing-opengl-objects).
