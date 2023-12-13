@@ -129,7 +129,7 @@ Parameters:
 
 Note:
 - If `scale` is a scalar, it will be applied uniformly to both x and y.
-- If flip is a boolean, it will only affect the x axis.
+- If `flip` is a boolean, it will only affect the x axis.
 - If `section` is None, the entire texture is used.
 - If `section` is larger than the texture, the texture is repeated to fill the section.
 - If `shader` is None, a default shader (_prog_draw) is used.
