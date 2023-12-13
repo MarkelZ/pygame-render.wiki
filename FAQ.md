@@ -1,3 +1,7 @@
+# Other questions
+
+If your question does not appear here, feel free to open an issue in the [issue tracker](https://github.com/MarkelZ/pygame-render/issues).
+
 # How can I access the OpenGL objects of the engine?
 
 Take a look at [Accessing OpenGL Objects](https://github.com/MarkelZ/pygame-render/wiki/Feature-Walkthrough#accessing-opengl-objects).
