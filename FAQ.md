@@ -55,26 +55,6 @@ To solve these issues, load all the resources during initialization.
 
 If the problem persists, you can open an issue in the [issue tracker](https://github.com/MarkelZ/pygame-render/issues).
 
-# Why does my texture look blurry when I upscale it?
-
-When upscaling, if you want the texture to look pixelated instead of blurry, you need to import `NEAREST`
-
-```py
-from pygame_render import NEAREST
-```
-
-and set the filter of your texture to `NEAREST`
-
-```py
-texture.filter = (NEAREST, NEAREST)
-```
-
-This also works with the texture of a layer:
-
-```py
-layer.texture.filter = (NEAREST, NEAREST)
-```
-
 # Why does my texture look pixelated when I scale it?
 
 If you don't want the texture to look pixelated, you need to import `LINEAR`
@@ -93,4 +73,24 @@ This also works with the texture of a layer:
 
 ```py
 layer.texture.filter = (LINEAR, LINEAR)
+```
+
+# Why does my texture look blurry when I upscale it?
+
+When upscaling, if you want the texture to look pixelated instead of blurry, you need to import `NEAREST`
+
+```py
+from pygame_render import NEAREST
+```
+
+and set the filter of your texture to `NEAREST`
+
+```py
+texture.filter = (NEAREST, NEAREST)
+```
+
+This also works with the texture of a layer:
+
+```py
+layer.texture.filter = (NEAREST, NEAREST)
 ```
