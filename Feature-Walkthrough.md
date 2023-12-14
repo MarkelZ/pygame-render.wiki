@@ -1,4 +1,4 @@
-This section covers most features of `pygame-render`.
+This section covers the main features of `pygame-render`. To learn how to install the package, take a look at [Installation](https://github.com/MarkelZ/pygame-render#installation).
 
 If you prefer to look at working examples, check out the [`examples/`](https://github.com/MarkelZ/pygame_render/tree/main/examples) directory.
 
