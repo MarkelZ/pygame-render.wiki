@@ -269,6 +269,10 @@ Look at [`examples/example4.py`](https://github.com/MarkelZ/pygame-render/blob/m
 
 Look at [`examples/example6.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example6.py).
 
+# Drawing primitives
+
+This engine can draw circles, circle arcs, triangles, triangle meshes, rectangles, lines, and thick lines. Please refer to [`examples/example8.py`](https://github.com/MarkelZ/pygame-render/blob/main/examples/example8.py).
+
 # Accessing OpenGL objects
 
 For some advanced applications, it may be necessary to access the OpenGL objects that
