@@ -198,8 +198,8 @@ This will increase the redness of the texture by 50%. If we now run the script a
 
 # Uniforms (sending data to the shader)
 
-In the previous section we saw how to make a simple shader. To achieve more sphisticated effects we often need to send variables to 
-the shader, and this is done with "uniforms".
+In the previous section we saw how to make a simple shader. To achieve more sophisticated effects we often need to send variables to 
+the shader, and this is done with [uniforms](https://www.khronos.org/opengl/wiki/Uniform_(GLSL)).
 
 We will be creating a "glow" shader, which adds a blinking yellowish glow to the sprite.
 This effect can be used to highlight a game object, for example to indicate that it has been selected.
